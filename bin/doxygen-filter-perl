@@ -60,10 +60,10 @@ my $sFilename = $ARGV[0];
 unless (-r $sFilename) { die "This file is not readable\n"; }
 
 $sFilename =~ /\.([a-zA-Z]{1,4})$/;
-my $sFileExtention = lc($1);
+my $sFileExtention = defined($1) ? lc($1) : '';
 
 my $filter;
-if ( $sFileExtention eq 'pm' || $sFileExtention eq 'pl') 
+if ( $sFileExtention eq 'pm' || $sFileExtention eq 'pl' || $sFileExtention eq '')
 {
     $filter = new Doxygen::Filter::Perl();
     $filter->ReadFile($sFilename);
